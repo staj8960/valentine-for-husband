@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>For My Husband ❤️</title>
+
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        font-family: "Segoe UI", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        transition: background 0.6s ease;
+      }
+
+      /* Main card */
+      .container {
+        background: rgba(255, 255, 255, 0.85);
+        padding: 30px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 420px;
+        text-align: center;
+        z-index: 2;
+      }
+
+      h1 {
+        font-size: 22px;
+      }
+
+      button {
+        padding: 12px 25px;
+        font-size: 18px;
+        border-radius: 30px;
+        border: none;
+        margin: 15px;
+        cursor: pointer;
+      }
+
+      .yes {
+        background: #ff4d88;
+        color: white;
+        animation: heartbeat 1.5s infinite;
+      }
+
+      .no {
+        background: #444;
+        color: white;
+      }
+
+      .no:hover {
+        animation: shake 0.4s;
+      }
+
+      @keyframes heartbeat {
+        0% {
+          transform: scale(1);
+        }
+        25% {
+          transform: scale(1.1);
+        }
+        50% {
+          transform: scale(1);
+        }
+        75% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      @keyframes shake {
+        0% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        50% {
+          transform: translateX(5px);
+        }
+        75% {
+          transform: translateX(-5px);
+        }
+        100% {
+          transform: translateX(0);
+        }
+      }
+
+      /* Popup */
+      #popup {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.9);
+        color: white;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        z-index: 5;
+      }
+
+      .popup-box {
+        padding: 30px;
+        border: 2px solid white;
+        border-radius: 18px;
+      }
+
+      #countdown {
+        font-size: 22px;
+        margin-top: 15px;
+      }
+
+      /* Ending screen */
+      #ending {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #000, #222);
+        color: white;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        text-align: center;
+        z-index: 10;
+      }
+
+      #ending h1 {
+        font-size: 36px;
+        margin-bottom: 10px;
+        animation: glow 2s infinite alternate;
+      }
+
+      #ending p {
+        font-size: 18px;
+        opacity: 0.8;
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow:
+            0 0 5px #fff,
+            0 0 10px #ff4d88,
+            0 0 20px #ff4d88;
+        }
+        to {
+          text-shadow:
+            0 0 10px #fff,
+            0 0 20px #ff80aa,
+            0 0 35px #ff80aa;
+        }
+      }
+
+      /* Heart rain */
+      .rain-heart {
+        position: fixed;
+        top: -40px;
+        font-size: 22px;
+        animation: rainSlow linear forwards;
+        pointer-events: none;
+        z-index: 20;
+      }
+
+      @keyframes rainSlow {
+        from {
+          transform: translateY(0) rotate(0deg);
+          opacity: 1;
+        }
+        to {
+          transform: translateY(120vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container" id="card">
+      <h1 id="question"></h1>
+      <button class="yes" onclick="answerYes()">YES 😘</button>
+      <button class="no" onclick="answerNo()">NO 🙈</button>
+    </div>
+
+    <div id="popup">
+      <div class="popup-box">
+        <h2 id="popupText"></h2>
+        <div id="countdown"></div>
+      </div>
+    </div>
+
+    <div id="ending">
+      <h1>I love you kunjaaa 💍🤍</h1>
+      <p>Forever yours 😌</p>
+    </div>
+
+    <script>
+      const questions = [
+        "Rose Day 🌹: En rose-um en heart-um accept pannuvaala, my husband?",
+        "Propose Day 💍: Life full-ah en kooda iruka confirm-aa?",
+        "Hug Day 🤗: En hug-la ellaa stress melt aagiduma?",
+        "Valentine’s Day ❤️: En forever husband-aa irupaala?",
+        "Late Night 😏: Lights off aana romance ON dhaan-aa?",
+        "Kiss Mood 💋: Silent kiss one podalaam nu thonuma?",
+        "Midnight 🌙: Ellarum thoongina apram en voice mattum dhaan venuma?",
+        "Possessive 😈: Enna paatha mattum dhaan ‘mine’ nu feel aaguma?",
+        "Final Tease 🔥: En pakkathula irundhaa control panna mudiyuma?",
+      ];
+
+      const yesPopups = [
+        "Nee YES sonnadhe en heart melt aagiduchu 😌",
+        "Confirm panniten… nee dhan en husband 💍",
+        "Indha hug lifetime full-ah enakku 😏",
+        "Forever lock pannidalaam ❤️",
+        "Romance mode always ON 😈",
+        "Silent kiss romba dangerous 😘",
+        "Un voice dhaan en weakness 😌",
+        "Mine feeling romba strong 🔥",
+        "Control loss expected 😏",
+      ];
+
+      const noPopups = [
+        "NO ah? Cute-aa nadikura 😜",
+        "Wrong button press pannita 😌",
+        "System accepts only YES 😏",
+        "Shy husband detected 🙈",
+      ];
+
+      const backgrounds = [
+        "#ffe6f0",
+        "#fff0e6",
+        "#e6f2ff",
+        "#f9e6ff",
+        "#e6ffe6",
+        "#fffbe6",
+        "#f0e6ff",
+        "#e6ffff",
+        "#ffe6e6",
+      ];
+
+      let index = 0;
+
+      function showQuestion() {
+        document.body.style.background = backgrounds[index];
+        document.getElementById("question").innerText = questions[index];
+      }
+
+      showQuestion();
+
+      function showPopup(text) {
+        const popup = document.getElementById("popup");
+        popup.style.display = "flex";
+        document.getElementById("popupText").innerText = text;
+
+        let t = 6;
+        const cd = document.getElementById("countdown");
+        cd.innerText = "🤍 " + t;
+
+        const timer = setInterval(() => {
+          t--;
+          cd.innerText = "🤍 " + t;
+          if (t === 0) clearInterval(timer);
+        }, 1000);
+
+        setTimeout(() => {
+          popup.style.display = "none";
+          index++;
+
+          if (index >= questions.length) {
+            document.getElementById("card").style.display = "none";
+            document.getElementById("ending").style.display = "flex";
+            startHeartRain();
+          } else {
+            showQuestion();
+          }
+        }, 6000);
+      }
+
+      function answerYes() {
+        showPopup(yesPopups[index]);
+      }
+
+      function answerNo() {
+        const msg = noPopups[Math.floor(Math.random() * noPopups.length)];
+        showPopup(msg);
+      }
+
+      /* Heart rain */
+      function startHeartRain() {
+        setInterval(() => {
+          const heart = document.createElement("div");
+          heart.className = "rain-heart";
+          heart.innerText = Math.random() > 0.5 ? "❤️" : "🤍";
+          heart.style.left = Math.random() * 100 + "vw";
+          heart.style.fontSize = 18 + Math.random() * 26 + "px";
+          heart.style.animationDuration = 6 + Math.random() * 4 + "s";
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), 10000);
+        }, 400);
+      }
+    </script>
+  </body>
+</html>
